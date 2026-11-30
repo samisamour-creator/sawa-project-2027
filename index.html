@@ -172,6 +172,18 @@ select{font-family:var(--f);font-size:14px;padding:6px 10px;border-radius:8px;bo
 .wpanel{display:flex;flex-direction:column;gap:20px}
 .wnext{display:flex;justify-content:flex-end}
 @media (max-width:900px){.wtabs{grid-template-columns:repeat(2,minmax(0,1fr));top:calc(env(safe-area-inset-top,0px) + 104px)}}
+.gtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gtab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px;display:grid;justify-items:center;gap:8px;font-size:16px;border-bottom:4px solid var(--c)}
+.gtab .gi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.gtab[aria-selected="true"]{background:var(--c);color:#fff;border-color:var(--c)} .gtab[aria-selected="true"] .gi{background:rgba(255,255,255,.2);color:#fff}
+.gpanel{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:10px;padding:24px;display:grid;gap:16px;animation:gin .45s ease both}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gpanel{animation:none}}
+.gpanel .gh{display:flex;gap:16px;align-items:center} .gpanel .gh small{color:var(--muted);font-size:13px} .gpanel h3{font-size:30px;color:var(--c)}
+.gi.big{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff} .gi.big .ico{width:34px;height:34px}
+.gpanel dl{margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px 18px}
+.gpanel dt{font-weight:600;font-size:15px;color:var(--c)} .gpanel dd{margin:0;font-size:17px}
+@media (max-width:900px){.gtabs{grid-template-columns:repeat(3,minmax(0,1fr))} .gpanel dl{grid-template-columns:minmax(0,1fr)} .gpanel dt{margin-top:6px}}
 footer{background:var(--green);color:var(--onc);margin-top:40px}
 footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:40px;width:auto}
@@ -241,14 +253,28 @@ footer img{height:40px;width:auto}
 <section id="goals" data-t="أهداف السنة">
   <div class="eyebrow">أهداف السنة</div>
   <h2>سنة ثقافية.. وأثرها أوسع من الثقافة</h2>
-  <p class="lead">أول سؤال هيتسأل: «وإيه العائد؟». زي العواصم اللي قبلها، سيوة بتبدأ من الثقافة، لكن نجاحها بيتقاس بـ ٥ أهداف، ولكل هدف مقياس واضح.</p>
-  <div class="goals">
-    <div class="goal rv" style="--c:var(--clay)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg></span><b>الهدف الثقافي</b><p><b style="font-size:14px">يعني إيه:</b> توثيق ذاكرة سيوة وحكاياتها وفنونها، وتقديمها للعالم الإسلامي.</p><small><b style="font-size:14px">بيتقاس بـ:</b> الأرشيف الرقمي، وأطلس سيوة البصري، ودليل المأثورات، وعناصر من تراث سيوة تتسجّل على قوايم إيسيسكو زي ما حصل لمراكش وسمرقند</small></div>
-    <div class="goal rv" style="--c:var(--sun)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 013 0V10M10 9.5v-6a1.5 1.5 0 013 0v6M13 9.5V5a1.5 1.5 0 013 0v6M16 9.5a1.5 1.5 0 013 0V14c0 4-3 7-7 7-3 0-5-1.5-6.5-4L3 13a1.5 1.5 0 012.5-1.5L7 13"/></svg></span><b>الهدف الاقتصادي لأهل الواحة</b><p><b style="font-size:14px">يعني إيه:</b> السنة تبقى مصدر دخل ومهارات لأهل سيوة: يعرضوا فنونهم، ويعلّموا حرفهم، ويسوّقوا منتجاتهم.</p><small><b style="font-size:14px">بيتقاس بـ:</b> عدد الحرفيين والفنانين السيويين اللي شاركوا واشتغلوا، ومبيعات خط «صنعناها سوا»</small></div>
-    <div class="goal rv" style="--c:var(--teal)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><b>الهدف السياحي</b><p><b style="font-size:14px">يعني إيه:</b> سيوة تبقى وجهة ثقافية يعرفها العالم الإسلامي ويحب يرجع لها، مش زيارة مرة وخلاص.</p><small><b style="font-size:14px">بيتقاس بـ:</b> عدد الزوار والوفود، ونسبة إشغال الفنادق، وبرامج شركات السياحة اللي فيها سيوة</small></div>
-    <div class="goal rv" style="--c:var(--green)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><b>الهدف الدبلوماسي</b><p><b style="font-size:14px">يعني إيه:</b> مصر جسر بين شعوب العالم الإسلامي، وسيوة هي البوابة.</p><small><b style="font-size:14px">بيتقاس بـ:</b> عدد الدول المشاركة، والتوأمات مع الواحات، وأسابيع السفارات</small></div>
-    <div class="goal rv" style="--c:var(--gold)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/></svg></span><b>الهدف التنموي</b><p><b style="font-size:14px">يعني إيه:</b> أماكن وخدمات بتفضل لأهل سيوة بعد ما السنة تخلص.</p><small><b style="font-size:14px">بيتقاس بـ:</b> ساحة شالي بعد الإحياء، وسينما بيت ثقافة سيوة، وتحسين الطريق والوصول للواحة</small></div>
-  </div>
+  <p class="lead">أول سؤال هيتسأل: «وإيه العائد؟». زي العواصم اللي قبلها، سيوة بتبدأ من الثقافة، لكن نجاحها بيتقاس بـ ٥ أهداف، ولكل هدف مقياس واضح. اختار هدف وشوف تفاصيله.</p>
+  <div class="gtabs" role="tablist" aria-label="أهداف السنة"><button class="gtab" type="button" role="tab" id="gt-0" aria-controls="gp-0" aria-selected="true" data-g="0" style="--c:var(--clay)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg></span><b>ثقافي</b></button><button class="gtab" type="button" role="tab" id="gt-1" aria-controls="gp-1" aria-selected="false" data-g="1" style="--c:var(--sun)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 013 0V10M10 9.5v-6a1.5 1.5 0 013 0v6M13 9.5V5a1.5 1.5 0 013 0v6M16 9.5a1.5 1.5 0 013 0V14c0 4-3 7-7 7-3 0-5-1.5-6.5-4L3 13a1.5 1.5 0 012.5-1.5L7 13"/></svg></span><b>اقتصادي</b></button><button class="gtab" type="button" role="tab" id="gt-2" aria-controls="gp-2" aria-selected="false" data-g="2" style="--c:var(--teal)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><b>سياحي</b></button><button class="gtab" type="button" role="tab" id="gt-3" aria-controls="gp-3" aria-selected="false" data-g="3" style="--c:var(--green)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><b>دبلوماسي</b></button><button class="gtab" type="button" role="tab" id="gt-4" aria-controls="gp-4" aria-selected="false" data-g="4" style="--c:var(--gold)"><span class="gi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/></svg></span><b>تنموي</b></button></div>
+  <article class="gpanel" role="tabpanel" id="gp-0" aria-labelledby="gt-0" style="--c:var(--clay)">
+    <div class="gh"><span class="gi big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg></span><div><small>الهدف ١ من ٥</small><h3>الهدف الثقافي</h3></div></div>
+    <dl><dt>يعني إيه</dt><dd>توثيق ذاكرة سيوة وحكاياتها وفنونها، وتقديمها للعالم الإسلامي.</dd><dt>بيتقاس بـ</dt><dd>الأرشيف الرقمي، وأطلس سيوة البصري، ودليل المأثورات، وعناصر من تراث سيوة تتسجّل على قوايم إيسيسكو زي ما حصل لمراكش وسمرقند</dd><dt>من البرنامج</dt><dd>«ميت حكاية من سيوة» والأرشيف الرقمي، و«أطلس سيوة البصري»، وملتقى العمارة التقليدية</dd></dl>
+  </article>
+  <article class="gpanel" role="tabpanel" id="gp-1" aria-labelledby="gt-1" style="--c:var(--sun)" hidden>
+    <div class="gh"><span class="gi big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 013 0V10M10 9.5v-6a1.5 1.5 0 013 0v6M13 9.5V5a1.5 1.5 0 013 0v6M16 9.5a1.5 1.5 0 013 0V14c0 4-3 7-7 7-3 0-5-1.5-6.5-4L3 13a1.5 1.5 0 012.5-1.5L7 13"/></svg></span><div><small>الهدف ٢ من ٥</small><h3>الهدف الاقتصادي لأهل الواحة</h3></div></div>
+    <dl><dt>يعني إيه</dt><dd>السنة تبقى مصدر دخل ومهارات لأهل سيوة: يعرضوا فنونهم، ويعلّموا حرفهم، ويسوّقوا منتجاتهم.</dd><dt>بيتقاس بـ</dt><dd>عدد الحرفيين والفنانين السيويين اللي شاركوا واشتغلوا، ومبيعات خط «صنعناها سوا»</dd><dt>من البرنامج</dt><dd>«صنعناها سوا»، وملتقى المرأة والتراث والاقتصاد الإبداعي، وورش الحرف والأزياء في بيت ثقافة سيوة</dd></dl>
+  </article>
+  <article class="gpanel" role="tabpanel" id="gp-2" aria-labelledby="gt-2" style="--c:var(--teal)" hidden>
+    <div class="gh"><span class="gi big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><div><small>الهدف ٣ من ٥</small><h3>الهدف السياحي</h3></div></div>
+    <dl><dt>يعني إيه</dt><dd>سيوة تبقى وجهة ثقافية يعرفها العالم الإسلامي ويحب يرجع لها، مش زيارة مرة وخلاص.</dd><dt>بيتقاس بـ</dt><dd>عدد الزوار والوفود، ونسبة إشغال الفنادق، وبرامج شركات السياحة اللي فيها سيوة</dd><dt>من البرنامج</dt><dd>حفل الافتتاح ٢٥ مارس، والكسوف الكلي ٢ أغسطس، ويوم السياحة العالمي ٢٧ سبتمبر، ومعرض الكتاب بسيوة في أكتوبر</dd></dl>
+  </article>
+  <article class="gpanel" role="tabpanel" id="gp-3" aria-labelledby="gt-3" style="--c:var(--green)" hidden>
+    <div class="gh"><span class="gi big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><small>الهدف ٤ من ٥</small><h3>الهدف الدبلوماسي</h3></div></div>
+    <dl><dt>يعني إيه</dt><dd>مصر جسر بين شعوب العالم الإسلامي، وسيوة هي البوابة.</dd><dt>بيتقاس بـ</dt><dd>عدد الدول المشاركة، والتوأمات مع الواحات، وأسابيع السفارات</dd><dt>من البرنامج</dt><dd>أبواب الشراكة السبعة، و«سكة القوافل»، وتسليم الراية لعواصم الثقافة في الختام</dd></dl>
+  </article>
+  <article class="gpanel" role="tabpanel" id="gp-4" aria-labelledby="gt-4" style="--c:var(--gold)" hidden>
+    <div class="gh"><span class="gi big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/></svg></span><div><small>الهدف ٥ من ٥</small><h3>الهدف التنموي</h3></div></div>
+    <dl><dt>يعني إيه</dt><dd>أماكن وخدمات بتفضل لأهل سيوة بعد ما السنة تخلص.</dd><dt>بيتقاس بـ</dt><dd>ساحة شالي بعد الإحياء، وسينما بيت ثقافة سيوة، وتحسين الطريق والوصول للواحة</dd><dt>من البرنامج</dt><dd>افتتاح مشروع إحياء سوق وميدان شالي ١٨ أبريل، وافتتاح سينما الشعب في بيت ثقافة سيوة ١ يوليو</dd></dl>
+  </article>
   <p style="font-size:14px;color:var(--muted)">الأرقام المستهدفة لكل هدف بتتحدد مع الجهات المسؤولة.</p>
 </section>
 
@@ -465,6 +491,14 @@ secs.forEach((s) => io.observe(s));
 const rvo = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rvo.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px" }) : null;
 document.querySelectorAll(".rv").forEach((el) => rvo ? rvo.observe(el) : el.classList.add("in"));
 
+
+
+// goals tabs
+const GT = [...document.querySelectorAll(".gtab")];
+GT.forEach((b) => b.addEventListener("click", () => {
+  GT.forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  document.querySelectorAll(".gpanel").forEach((pn) => (pn.hidden = pn.id !== "gp-" + b.dataset.g));
+}));
 
 // international tabs
 const WT = [...document.querySelectorAll(".wtab")];
