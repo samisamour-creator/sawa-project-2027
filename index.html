@@ -165,6 +165,13 @@ select{font-family:var(--f);font-size:14px;padding:6px 10px;border-radius:8px;bo
 .banner p{position:relative;color:#fff;padding:22px 24px;font-size:20px;max-width:760px;line-height:1.6}
 @media (max-width:900px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))} .caps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px} .caps::before{display:none}}
 @media (max-width:480px){.goals{grid-template-columns:minmax(0,1fr)}}
+.wtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:5;background:var(--bg);padding-block:8px}
+.wtab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center;text-align:right}
+.wtab span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;flex:none}
+.wtab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--onc)} .wtab[aria-selected="true"] span{background:var(--sun);color:#fff}
+.wpanel{display:flex;flex-direction:column;gap:20px}
+.wnext{display:flex;justify-content:flex-end}
+@media (max-width:900px){.wtabs{grid-template-columns:repeat(2,minmax(0,1fr));top:calc(env(safe-area-inset-top,0px) + 104px)}}
 footer{background:var(--green);color:var(--onc);margin-top:40px}
 footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:40px;width:auto}
@@ -246,6 +253,8 @@ footer img{height:40px;width:auto}
 </section>
 
 <section id="world" data-t="العالم الإسلامي">
+  <div class="wtabs" role="tablist" aria-label="أقسام الشراكة الدولية"><button class="wtab" type="button" role="tab" id="t-world" aria-controls="p-world" aria-selected="true" data-p="world"><span>١</span>من سيوة إلى ٥٣ دولة</button><button class="wtab" type="button" role="tab" id="t-why" aria-controls="p-why" aria-selected="false" data-p="why"><span>٢</span>ليه سيوة</button><button class="wtab" type="button" role="tab" id="t-paths" aria-controls="p-paths" aria-selected="false" data-p="paths"><span>٣</span>أبواب الشراكة</button><button class="wtab" type="button" role="tab" id="t-icesco" aria-controls="p-icesco" aria-selected="false" data-p="icesco"><span>٤</span>شراكتنا مع إيسيسكو</button></div>
+  <div class="wpanel" role="tabpanel" id="p-world" aria-labelledby="t-world">
   <div class="eyebrow">عاصمة للعالم الإسلامي</div>
   <h2>من سيوة.. إلى ٥٣ دولة</h2>
   <p class="lead">سيوة عاصمة الثقافة للدول الـ ٥٣ الأعضاء في إيسيسكو، والاحتفالية تحت رعايتها. وعلشان كده البرنامج بيبدأ من مصر، وبيفتح بابه للعالم.</p>
@@ -273,9 +282,8 @@ footer img{height:40px;width:auto}
     <div class="cap now"><i></i><b>سيوة</b><small>٢٠٢٧</small></div>
     <div class="cap"><i></i><b>لوسيل</b><small>٢٠٣٠</small></div>
   </div>
-</section>
-
-<section id="why" data-t="ليه سيوة">
+</div>
+  <div class="wpanel" role="tabpanel" id="p-why" aria-labelledby="t-why" hidden>
   <div class="eyebrow">ليه سيوة بالذات؟</div>
   <h2>سيوة.. أقرب إلى قلب العالم الإسلامي</h2>
   <div class="pair rv"><img src="img/castle.jpg" alt="قلعة شالي في سيوة"><div class="pane"><p class="big">واحة بلسان أمازيغي، وبيوت من طين، على طريق قديم بين المغرب والمشرق.</p><p>القرابة دي هي اللي بتخلّي سيوة مكان يلاقي فيه ضيوفنا من الدول الإسلامية حاجة من نفسهم.</p></div></div>
@@ -285,9 +293,8 @@ footer img{height:40px;width:auto}
     <div><b>قرابة الواحات</b><span>واحة شقيقة لواحات العالم الإسلامي، زي الأحساء وغدامس وتوزر.</span></div>
     <div><b>قرابة الطريق</b><span>محطة على طريق القوافل بين المغرب والمشرق، والسنة دي بترجّع السكة.</span></div>
   </div>
-  </section>
-
-<section id="paths" data-t="أبواب الشراكة">
+  </div>
+  <div class="wpanel" role="tabpanel" id="p-paths" aria-labelledby="t-paths" hidden>
   <div class="eyebrow">مساحة الشراكة</div>
   <h2>٧ أبواب للشراكة</h2>
   <p class="lead">مش فعاليات زيادة على البرنامج الوطني: صيغ مفتوحة تختار منها كل دولة، والفعالية بتتولد لما الشريك يوافق.</p>
@@ -300,9 +307,8 @@ footer img{height:40px;width:auto}
     <div class="path rv"><span class="no"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><b>شبكة العواصم</b><p>مدن عواصم الثقافة قبل سيوة وبعدها ضيوف، وتسليم الراية في الختام.</p><span class="who">إيسيسكو · مدن العواصم</span></div></div>
     <div class="path rv"><span class="no"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><b>سيوة بكل اللغات</b><p>صحفيين وصنّاع محتوى من الدول الإسلامية، وحكاية السنة بالعربي والإنجليزي والفرنساوي.</p><span class="who">اللجنة الإعلامية · إيسيسكو</span></div></div>
   </div>
-  </section>
-
-<section id="icesco" data-t="إيسيسكو">
+  </div>
+  <div class="wpanel" role="tabpanel" id="p-icesco" aria-labelledby="t-icesco" hidden>
   <div class="eyebrow">الشريك الراعي</div>
   <h2>شراكتنا مع إيسيسكو</h2>
   <div class="banner rv"><img src="img/reflection.jpg" alt="انعكاس النخل في مية سيوة"><div class="veil"></div><p>تصوّرنا لدور إيسيسكو في السنة، ونتطلّع لمناقشته معاها.</p></div>
@@ -316,6 +322,8 @@ footer img{height:40px;width:auto}
     <li><div><b>إرث يعيش بعد ٢٠٢٧</b><span>الأرشيف العمراني، والأطلس، ودليل المأثورات، والتوأمة.</span></div></li>
     <li><div><b>صوت أوسع</b><span>منصّاتها الإعلامية، وترجمة حكاية السنة للغات الدول الأعضاء.</span></div></li>
   </ol>
+</div>
+  <div class="wnext"><button class="chip" type="button" id="wnext"></button></div>
 </section>
 
 <section id="tracks" data-t="المسارات">
@@ -448,6 +456,23 @@ const io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.is
 secs.forEach((s) => io.observe(s));
 const rvo = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rvo.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px" }) : null;
 document.querySelectorAll(".rv").forEach((el) => rvo ? rvo.observe(el) : el.classList.add("in"));
+
+
+// international tabs
+const WT = [...document.querySelectorAll(".wtab")];
+const wn = document.getElementById("wnext");
+function showW(id, scroll) {
+  WT.forEach((b) => b.setAttribute("aria-selected", b.dataset.p === id ? "true" : "false"));
+  document.querySelectorAll(".wpanel").forEach((pn) => (pn.hidden = pn.id !== "p-" + id));
+  const i = WT.findIndex((b) => b.dataset.p === id), nx = WT[i + 1];
+  wn.hidden = !nx; if (nx) { wn.textContent = "التالي: " + nx.textContent.slice(1) + " ←"; wn.dataset.p = nx.dataset.p; }
+  if (scroll) document.getElementById("world").scrollIntoView({ behavior: "smooth", block: "start" });
+  try { localStorage.setItem("siwa-wtab", id); } catch (e) {}
+}
+WT.forEach((b) => b.addEventListener("click", () => showW(b.dataset.p, false)));
+wn.addEventListener("click", () => showW(wn.dataset.p, true));
+let wsaved = null; try { wsaved = localStorage.getItem("siwa-wtab"); } catch (e) {}
+showW(WT.some((b) => b.dataset.p === wsaved) ? wsaved : "world", false);
 
 // tracks
 document.getElementById("tracksLead").textContent = `القطاعات قدّمت ${AR(N.ideas)} محورًا. جمعناها في ${AR(N.programs)} برنامج تحت أربع مسارات وتلات برامج جامعة، كل برنامج بتشترك فيه القطاعات وليه إرث بيتسلّم في الآخر. دوس على مسار تشوف برامجه.`;
