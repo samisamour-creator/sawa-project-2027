@@ -125,6 +125,26 @@ select{font-family:var(--f);font-size:14px;padding:6px 10px;border-radius:8px;bo
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fact{background:var(--panel);border-radius:8px;padding:16px} .fact b{display:block;font-size:32px;font-weight:600;color:var(--terra);line-height:1.1;font-variant-numeric:tabular-nums} .fact small{color:var(--muted);font-size:14px}
 @media (max-width:900px){.circles,.paths,.facts{grid-template-columns:minmax(0,1fr)}}
+.twoway{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tw{border-radius:10px;padding:24px;display:grid;gap:6px;align-content:start}
+.tw .k{font-size:13px;font-weight:600} .tw .n{font-size:56px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums} .tw b{font-size:22px;font-weight:600} .tw p{font-size:15px}
+.tw.solid{background:var(--green);color:var(--onc)} .tw.solid .k{color:#E9B27A} .tw.solid p{color:var(--onc-soft)}
+.tw.open{border:3px dashed var(--sun);background:var(--card)} .tw.open .k{color:var(--sun)} .tw.open .n{color:var(--sun)} .tw.open p{color:var(--muted)}
+.rings{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center}
+.rg{position:relative;width:340px;height:340px;justify-self:center}
+.rg div{position:absolute;border-radius:50%;display:grid;justify-items:center;align-content:start;color:#fff;font-weight:600;font-size:15px}
+.rg .o{inset:0;background:var(--green);padding-top:18px} .rg .m{inset:60px;background:var(--teal);padding-top:16px} .rg .c{inset:115px;background:var(--clay);align-content:center}
+.ringlist{display:grid;gap:16px}
+.ringlist div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start}
+.ringlist i{width:18px;height:18px;border-radius:50%;margin-top:6px}
+.ringlist b{display:block;font-size:19px} .ringlist span{color:var(--muted);font-size:15px}
+.route{background:var(--panel);border-radius:8px;padding:12px}
+.route svg{width:100%;height:auto;display:block}
+.kins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kins div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px} .kins b{display:block;font-size:18px} .kins span{color:var(--muted);font-size:15px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease} .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){.twoway,.rings,.kins{grid-template-columns:minmax(0,1fr)} .rg{width:280px;height:280px} .rg .m{inset:48px} .rg .c{inset:95px}}
 footer{background:var(--green);color:var(--onc);margin-top:40px}
 footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:40px;width:auto}
@@ -192,56 +212,68 @@ footer img{height:40px;width:auto}
 </section>
 
 <section id="world" data-t="العالم الإسلامي">
-  <div class="eyebrow">سيوة عاصمة لـ ٥٣ دولة</div>
-  <h2>الجدول ثابت.. والباب مفتوح للعالم الإسلامي</h2>
-  <p class="lead">سيوة مش عاصمة الثقافة لمصر بس، هي عاصمة الثقافة للدول الـ ٥٣ الأعضاء في إيسيسكو، والاحتفالية تحت رعايتها. علشان كده البرنامج على طبقتين: <b>جدول أساسي</b> من ١٢١ فعالية بتقدّمها ٨ قطاعات مصرية، وده التزام ثابت، و<b>طبقة دولية</b> بنبنيها مع إيسيسكو والدول الأعضاء.</p>
-  <div class="note">الطبقة الدولية مضافة فوق الجدول الأساسي، مش جزء منه، لأننا لسه ما نعرفش إيسيسكو والدول هيقدّموا إيه. علشان كده بنقدّم رؤيتنا ومسارات المشاركة المتاحة، وكل دولة أو جهة تختار المسار اللي يناسبها.</div>
-  <h3 style="font-size:26px">«سوا» يعني ٣ دواير</h3>
-  <div class="circles">
-    <div class="circle"><span class="k">الدايرة الأولى</span><b>أهل سيوة</b><p>أصحاب البيت: بيحكوا ويعلّموا ويستضيفوا، وكل فعالية بتتعمل معاهم مش عنهم.</p></div>
-    <div class="circle"><span class="k">الدايرة التانية</span><b>مصر كلها</b><p>٨ قطاعات من وزارة الثقافة، والجمهور في سيوة والقاهرة والمحافظات.</p></div>
-    <div class="circle"><span class="k">الدايرة التالتة</span><b>العالم الإسلامي</b><p>٥٣ دولة عضو في إيسيسكو، وفنانيها وطلابها وزوارها، ضيوف وشركاء في البرنامج.</p></div>
+  <div class="eyebrow">عاصمة للعالم الإسلامي</div>
+  <h2>من سيوة.. إلى ٥٣ دولة</h2>
+  <p class="lead">سيوة عاصمة الثقافة للدول الـ ٥٣ الأعضاء في إيسيسكو، والاحتفالية تحت رعايتها. وعلشان كده البرنامج بيبدأ من مصر، وبيفتح بابه للعالم.</p>
+  <div class="twoway rv">
+    <div class="tw solid"><span class="k">من مصر · جاهز</span><span class="n">١٢١</span><b>البرنامج الوطني</b><p>فعالية من ٨ قطاعات في وزارة الثقافة، بمواعيدها وأماكنها. ده الأساس الثابت اللي بنبني عليه.</p></div>
+    <div class="tw open"><span class="k">مع العالم · مفتوح</span><span class="n">٥٣</span><b>مساحة الشراكة</b><p>أبواب مفتوحة للدول الأعضاء وإيسيسكو، تضيف فيها كل دولة بصمتها بالشكل اللي تختاره.</p></div>
   </div>
-  <h3 style="font-size:26px">ليه سيوة بالذات</h3>
-  <div class="circles">
-    <div class="circle"><span class="k">قرابة اللغة</span><b>لسان أمازيغي</b><p>أهل سيوة بيتكلموا لغة أمازيغية، وده بيربطهم بأهل المغرب والجزائر وتونس وليبيا.</p></div>
-    <div class="circle"><span class="k">قرابة المكان</span><b>واحة بين واحات</b><p>في العالم الإسلامي واحات زيها، زي الأحساء وغدامس وتوزر. وسيوة ممكن تبقى حلقة وصل بينهم.</p></div>
-    <div class="circle"><span class="k">قرابة الطريق</span><b>محطة القوافل</b><p>سيوة كانت محطة على طريق القوافل بين المغرب والمشرق، والسنة دي بترجّع السكة دي.</p></div>
+  <div class="note rv">ما بنقررش نيابة عن شركائنا: بنقدّم تصوّرنا، ونفتح الأبواب، وكل دولة تختار الباب اللي يشبهها.</div>
+  <h3 style="font-size:26px">«سوا».. ٣ دواير حوالين واحة واحدة</h3>
+  <div class="rings rv">
+    <div class="ringlist">
+      <div><i style="background:var(--clay)"></i><p><b>أهل سيوة</b><span>في القلب: أصحاب البيت. بيحكوا ويعلّموا ويستضيفوا، وكل فعالية بتتعمل معاهم مش عنهم.</span></p></div>
+      <div><i style="background:var(--teal)"></i><p><b>مصر كلها</b><span>٨ قطاعات من وزارة الثقافة، وجمهور في سيوة والقاهرة والمحافظات.</span></p></div>
+      <div><i style="background:var(--green)"></i><p><b>العالم الإسلامي</b><span>٥٣ دولة عضو في إيسيسكو: فنانين وطلاب وزوار، ضيوف وشركاء في السنة.</span></p></div>
+    </div>
+    <div class="rg" role="img" aria-label="٣ دواير: أهل سيوة في القلب، وحواليهم مصر، وحواليهم العالم الإسلامي"><div class="o">العالم الإسلامي</div><div class="m">مصر</div><div class="c">أهل سيوة</div></div>
   </div>
-  <h3 style="font-size:26px">مسارات المشاركة المتاحة</h3>
-  <p class="lead">٧ أبواب تقدر الدول والجهات تدخل منها. الدولة تختار مسار أو أكتر، والتفاصيل بتتحدد مع إيسيسكو.</p>
+  <div class="eyebrow" style="margin-top:12px">ليه سيوة بالذات؟</div>
+  <h3 style="font-size:26px">سيوة.. أقرب إلى قلب العالم الإسلامي</h3>
+  <div class="route rv"><svg viewBox="0 0 1664 330" role="img" aria-label="رسم توضيحي لطريق القوافل من الرباط إلى مكة مرورًا بسيوة"><path d="M120 150 C 250 110, 300 100, 380 110 S 540 80, 620 95 S 760 190, 820 195 S 1000 230, 1080 225 S 1240 150, 1300 150 S 1480 250, 1560 260" fill="none" stroke="#A36C2E" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/><g fill="#A36C2E"><circle cx="120" cy="150" r="12"/><circle cx="380" cy="110" r="12"/><circle cx="620" cy="95" r="12"/><circle cx="820" cy="195" r="12"/><circle cx="1300" cy="150" r="12"/><circle cx="1560" cy="260" r="12"/></g><circle cx="1080" cy="225" r="30" fill="#B5573A" opacity=".25"/><circle cx="1080" cy="225" r="17" fill="#B5573A"/><g font-family="HONOR,Tahoma,sans-serif" font-size="30" fill="#6B6158" text-anchor="middle"><text x="120" y="200">الرباط</text><text x="380" y="160">الجزائر</text><text x="620" y="60">تونس</text><text x="820" y="245">غدامس</text><text x="1300" y="110">القاهرة</text><text x="1560" y="310">مكة</text></g><text x="1080" y="290" font-family="HONOR,Tahoma,sans-serif" font-size="38" font-weight="700" fill="#B5573A" text-anchor="middle">سيوة</text></svg></div>
+  <div class="kins rv">
+    <div><b>قرابة اللسان</b><span>أهل سيوة بيتكلموا لغة أمازيغية، زي أهلنا في المغرب والجزائر وتونس وليبيا.</span></div>
+    <div><b>قرابة الواحات</b><span>واحة شقيقة لواحات العالم الإسلامي، زي الأحساء وغدامس وتوزر.</span></div>
+    <div><b>قرابة الطريق</b><span>محطة على طريق القوافل بين المغرب والمشرق، والسنة دي بترجّع السكة.</span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:12px">مساحة الشراكة</div>
+  <h3 style="font-size:26px">٧ أبواب للشراكة</h3>
+  <p class="lead">مش فعاليات زيادة على البرنامج الوطني: صيغ مفتوحة تختار منها كل دولة، والفعالية بتتولد لما الشريك يوافق.</p>
   <div class="paths">
-    <div class="path"><span class="no">١</span><div><b>ضيف الشهر</b><p>كل شهر بيستضيف دولة أو منطقة، وموضوعها مرتبط بموضوع الشهر: فرقة أو معرض أو حرفيين أو مطبخ.</p><span class="who">الدولة الضيفة وسفارتها · إيسيسكو</span></div></div>
-    <div class="path"><span class="no">٢</span><div><b>توأمة «واحة مع واحة»</b><p>سيوة تتوأم مع واحات في العالم الإسلامي: زيارات وإقامات متبادلة، وإرث بيفضل بعد ٢٠٢٧.</p><span class="who">مدن الواحات · إيسيسكو · محافظة مطروح</span></div></div>
-    <div class="path"><span class="no">٣</span><div><b>حصة دولية في الملتقيات</b><p>فنانين ومعماريين ومصورين من الدول الأعضاء في سمبوزيوم سيوة، وأطلس سيوة البصري، وملتقى العمارة، وملتقيات الخط والكاريكاتير.</p><span class="who">القطاعات صاحبة الملتقيات · إيسيسكو للترشيح</span></div></div>
-    <div class="path"><span class="no">٤</span><div><b>طلاب العالم الإسلامي في مصر</b><p>الطلاب الوافدين في الأزهر والجامعات المصرية: جمهور ومتطوعين وسفراء للسنة، من غير تكلفة سفر دولي.</p><span class="who">الأزهر · وزارة التعليم العالي</span></div></div>
-    <div class="path"><span class="no">٥</span><div><b>أسابيع السفارات</b><p>أسابيع ثقافية في القاهرة مربوطة بسيوة، وكل سفارة بتقدّم فرقتها وتشيل تكلفتها.</p><span class="who">سفارات الدول الأعضاء · الخارجية · محافظة القاهرة</span></div></div>
-    <div class="path"><span class="no">٦</span><div><b>شبكة العواصم</b><p>دعوة مدن عواصم الثقافة اللي قبل سيوة وبعدها، وتسليم رمزي للراية في حفل الختام.</p><span class="who">إيسيسكو · مدن العواصم</span></div></div>
-    <div class="path"><span class="no">٧</span><div><b>سيوة بلغات العالم الإسلامي</b><p>رحلة صحفيين وصنّاع محتوى من الدول الإسلامية، ومحتوى السنة بالعربي والإنجليزي والفرنساوي.</p><span class="who">اللجنة الإعلامية · إيسيسكو</span></div></div>
+    <div class="path rv"><span class="no">١</span><div><b>ضيف الشهر</b><p>دولة بتحلّ ضيفة على شهر من الـ ١٢، وتشارك بفنونها في موضوعه.</p><span class="who">الدولة الضيفة · إيسيسكو</span></div></div>
+    <div class="path rv"><span class="no">٢</span><div><b>واحة مع واحة</b><p>توأمة بين سيوة وواحات العالم الإسلامي، بزيارات وإقامات متبادلة.</p><span class="who">مدن الواحات · محافظة مطروح</span></div></div>
+    <div class="path rv"><span class="no">٣</span><div><b>مقعد في كل ملتقى</b><p>مكان ثابت لفنانين ومعماريين ومصورين من الدول الأعضاء في ملتقيات السنة.</p><span class="who">القطاعات · إيسيسكو</span></div></div>
+    <div class="path rv"><span class="no">٤</span><div><b>سفراء من الطلاب</b><p>الطلاب الوافدين في مصر: جمهور ومتطوعين وسفراء لبلادهم.</p><span class="who">الأزهر · التعليم العالي</span></div></div>
+    <div class="path rv"><span class="no">٥</span><div><b>أسابيع السفارات</b><p>أسبوع ثقافي لكل دولة في القاهرة، مربوط بسيوة، وبفرقتها هي.</p><span class="who">السفارات · الخارجية · محافظة القاهرة</span></div></div>
+    <div class="path rv"><span class="no">٦</span><div><b>شبكة العواصم</b><p>مدن عواصم الثقافة قبل سيوة وبعدها ضيوف، وتسليم الراية في الختام.</p><span class="who">إيسيسكو · مدن العواصم</span></div></div>
+    <div class="path rv"><span class="no">٧</span><div><b>سيوة بكل اللغات</b><p>صحفيين وصنّاع محتوى من الدول الإسلامية، وحكاية السنة بالعربي والإنجليزي والفرنساوي.</p><span class="who">اللجنة الإعلامية · إيسيسكو</span></div></div>
   </div>
-  <h3 style="font-size:26px">اللي بنطلبه من إيسيسكو</h3>
+  <div class="eyebrow" style="margin-top:12px">الشريك الراعي</div>
+  <h3 style="font-size:26px">شراكتنا مع إيسيسكو</h3>
+  <p class="lead">تصوّرنا لدور إيسيسكو في السنة، ونتطلّع لمناقشته معاها:</p>
   <ol class="steps">
-    <li><div><b>إطلاق رسمي بحضور وزراء ثقافة الدول الأعضاء</b><span>في الافتتاح، أو على هامش اجتماع ليهم.</span></div></li>
-    <li><div><b>دعوة رسمية للدول الأعضاء</b><span>علشان تختار مسار المشاركة اللي يناسبها.</span></div></li>
-    <li><div><b>ترشيح فنانين وخبراء من الدول الأعضاء</b><span>للسمبوزيوم والإقامات والملتقيات الدولية.</span></div></li>
-    <li><div><b>رعاية الجوايز</b><span>زي مسابقة العمارة التقليدية، وجايزة لأحسن مشروع ثقافي في السنة.</span></div></li>
-    <li><div><b>أسبوع لسيوة في مقر إيسيسكو في الرباط</b><span>معرض وندوة، ومعاهم وفد من أهل سيوة.</span></div></li>
-    <li><div><b>إرث السنة في برامجها</b><span>الأرشيف العمراني، وأطلس سيوة البصري، ودليل المأثورات، وتوأمة الواحات.</span></div></li>
-    <li><div><b>منصّتها الإعلامية والترجمة</b><span>لنشر محتوى السنة بلغات الدول الأعضاء.</span></div></li>
+    <li><div><b>إطلاق رسمي مشترك</b><span>بحضور وزراء ثقافة الدول الأعضاء، في الافتتاح أو على هامش اجتماع لهم.</span></div></li>
+    <li><div><b>دعوة الدول الأعضاء</b><span>لاختيار أبواب الشراكة اللي تناسبها.</span></div></li>
+    <li><div><b>ترشيح الفنانين والخبراء</b><span>من الدول الأعضاء، للإقامات والملتقيات الدولية.</span></div></li>
+    <li><div><b>جوايز تحمل اسمها</b><span>لمسابقة العمارة التقليدية، ولأحسن مشروع ثقافي في السنة.</span></div></li>
+    <li><div><b>أسبوع لسيوة في الرباط</b><span>معرض وندوة في مقر إيسيسكو، بحضور وفد من أهل سيوة.</span></div></li>
+    <li><div><b>إرث يعيش بعد ٢٠٢٧</b><span>الأرشيف العمراني، والأطلس، ودليل المأثورات، والتوأمة.</span></div></li>
+    <li><div><b>صوت أوسع</b><span>منصّاتها الإعلامية، وترجمة حكاية السنة للغات الدول الأعضاء.</span></div></li>
   </ol>
 </section>
 
-<section id="success" data-t="علشان السنة تنجح">
+<section id="success" data-t="شركاء النجاح">
   <div class="eyebrow">شركاء النجاح</div>
-  <h2>علشان السنة تنجح.. محتاجين كل الجهات</h2>
-  <p class="lead">وزارة الثقافة بتقدّم البرنامج، لكن فيه مشاكل أساسية مش في إيدها، وأولها الوصول لسيوة. هنا كل مشكلة، والجهة اللي في إيدها الحل، واللي بنطلبه منها.</p>
+  <h2>الطريق إلى سيوة.. ودور كل جهة</h2>
+  <p class="lead">نجاح السنة يبدأ من الوصول. ضيوفنا من ٥٣ دولة محتاجين طريق أسهل وأسرع للواحة، وده وحاجات تانية كتير في إيد شركائنا في الدولة.</p>
   <div class="facts">
     <div class="fact"><b>٧٥٠ كم</b><small>من القاهرة لسيوة بالعربية، من ٨ لـ ١٢ ساعة</small></div>
     <div class="fact"><b>٣٠٠ كم</b><small>من مرسى مطروح لسيوة، على طريق أضيق</small></div>
     <div class="fact"><b>٥٩ فعالية</b><small>في سيوة نفسها، ومعاها الافتتاح والختام والوفود الدولية</small></div>
   </div>
   <p class="lead" style="font-size:15px">حسب المصادر السياحية المتاحة، مفيش رحلات طيران تجارية منتظمة لسيوة، وأقرب مطار هو مرسى مطروح. وضع مطار سيوة نفسه محتاج تأكيد من وزارة الطيران المدني.</p>
-  <div class="tablewrap"><table><thead><tr><th>الجهة</th><th>دورها</th><th>اللي بنطلبه منها</th></tr></thead><tbody>
+  <div class="tablewrap"><table><thead><tr><th>الجهة</th><th>دورها</th><th>ما نتطلّع إليه</th></tr></thead><tbody>
     <tr><td><b>إيسيسكو</b></td><td>الراعي الدولي للاحتفالية</td><td>الإطلاق الرسمي، ودعوة الدول الأعضاء، والترشيحات والجوايز (التفاصيل فوق)</td></tr>
     <tr><td><b>وزارة الطيران المدني ومصر للطيران</b></td><td>الوصول بالطيران</td><td>رحلات لسيوة أو لمطروح في الافتتاح والختام والمواسم الكبيرة، وتأكيد وضع مطار سيوة</td></tr>
     <tr><td><b>وزارة النقل</b></td><td>الطريق والنقل البري</td><td>حالة طريق مطروح – سيوة، وأتوبيسات للوفود والجمهور في أيام الفعاليات الكبيرة</td></tr>
@@ -359,6 +391,8 @@ const rail = document.getElementById("rail");
 rail.innerHTML = secs.map((s, i) => `<a href="#${s.id}" data-id="${s.id}"><span class="n">${AR(i + 1)}</span><span class="t">${s.dataset.t}</span></a>`).join("");
 const io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.isIntersecting) rail.querySelectorAll("a").forEach((a) => a.setAttribute("aria-current", a.dataset.id === en.target.id ? "true" : "false")); }); }, { rootMargin: "-40% 0px -55% 0px" });
 secs.forEach((s) => io.observe(s));
+const rvo = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rvo.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px" }) : null;
+document.querySelectorAll(".rv").forEach((el) => rvo ? rvo.observe(el) : el.classList.add("in"));
 
 // tracks
 document.getElementById("tracksLead").textContent = `القطاعات قدّمت ${AR(N.ideas)} محورًا. جمعناها في ${AR(N.programs)} برنامج تحت أربع مسارات وتلات برامج جامعة، كل برنامج بتشترك فيه القطاعات وليه إرث بيتسلّم في الآخر. دوس على مسار تشوف برامجه.`;
