@@ -429,7 +429,6 @@ footer img{height:40px;width:auto}
   <div class="sechead" id="sechead"></div>
   <div class="filter"><label for="mfilter">الشهر</label><select id="mfilter"></select><span id="fcount"></span></div>
   <div class="tablewrap"><table><thead><tr><th>الميعاد</th><th>الفعالية والمكان</th><th>البرنامج</th></tr></thead><tbody id="sectbody"></tbody></table></div>
-  <div class="prog" id="secCommit"></div>
 </section>
 
 <section id="success" data-t="شركاء النجاح">
@@ -605,11 +604,6 @@ function showSector(s) {
     <div class="num"><b>${AR(ev.length)}</b><small>فعالية${ev.length > sg ? ` · ${AR(sg)} مستقلة + ${AR(ev.length - sg)} حلقة` : ""}</small></div>`;
   mf.innerHTML = `<option value="0">كل الشهور</option>` + ms.sort((a, b) => a - b).map((m) => `<option value="${m}">${MON[m]}</option>`).join("");
   renderSector();
-  const nd = ev.filter((e) => e.miss).length, mv = ev.filter((e) => e.mv).length;
-  document.getElementById("secCommit").innerHTML = `<div class="h"><span class="nm">التزامات القطاع</span></div>
-    <div class="meta">◆ تأكيد أو تعديل الناقص في ${AR(nd)} فعالية (علامة ▸)${mv ? ` · ◆ الموافقة على نقل ${AR(mv)} فعالية (★) أو رجوعها لشهرها` : ""}</div>
-    <div class="meta">◆ ${s === "Q" ? "تنفيذ حفلي الافتتاح والختام بمشاركة كل القطاعات، وتشغيل غرفة التنسيق الميداني في بيت ثقافة سيوة" : "المشاركة بفقرة أو معرض في حفلي الافتتاح والختام"}</div>
-    <div class="meta">◆ إرسال المادة الإعلامية للجنة الإعلامية قبل كل فعالية بتلات أسابيع · تسمية ممثل في لجنة التنسيق الموحدة</div>`;
 }
 function renderSector() {
   const m = +mf.value; const ev = DATA.ev.filter((e) => e.s === curS && (!m || e.m === m)).sort((a, b) => a.a.localeCompare(b.a));
